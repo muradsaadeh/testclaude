@@ -42,7 +42,7 @@ function render() {
   });
 
   const remaining = tasks.filter((task) => !task.done).length;
-  counter.textContent = remaining + " tasks left";
+  counter.textContent = remaining + (remaining === 1 ? " task left" : " tasks left");
 }
 
 form.addEventListener("submit", (event) => {
