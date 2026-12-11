@@ -1,5 +1,4 @@
 // Simple task list app used for practising Claude Code on the web.
-// NOTE: this file contains a few deliberate bugs. See README.md.
 
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
@@ -34,8 +33,7 @@ function render() {
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
     deleteButton.addEventListener("click", () => {
-      // BUG 1: deletes the wrong task
-      tasks.splice(index + 1, 1);
+      tasks.splice(index, 1);
       render();
     });
 
@@ -43,15 +41,15 @@ function render() {
     list.appendChild(li);
   });
 
-  // BUG 2: counts every task, not just the unfinished ones
-  const remaining = tasks.length;
+  const remaining = tasks.filter((task) => !task.done).length;
   counter.textContent = remaining + " tasks left";
 }
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  // BUG 3: empty or blank tasks can be added
-  tasks.push({ text: input.value, done: false });
+  const text = input.value.trim();
+  if (!text) return;
+  tasks.push({ text, done: false });
   input.value = "";
   render();
 });
