@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task List – Claude Code Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>My Task List</h1>
+
+    <form id="task-form">
+      <input id="task-input" type="text" placeholder="What do you need to do?" autocomplete="off">
+      <button type="submit">Add</button>
+    </form>
+
+    <p id="counter">0 tasks left</p>
+
+    <ul id="task-list"></ul>
+
+    <button id="clear-done" class="secondary">Clear completed</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
